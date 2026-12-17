@@ -140,5 +140,16 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_zumrut_info" />
         </receiver>
+
+        <!-- 11. Cam Saat + Ay Görünümü + 5 Günlük (Yeni Tasarım 4x3) -->
+        <receiver android:name=".MgmCamSaatAyWidget" android:exported="true" android:label="11. Cam Saat + Ay + 5 Gün (Yeni)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_camsaatay_info" />
+        </receiver>
     </application>
 </manifest>

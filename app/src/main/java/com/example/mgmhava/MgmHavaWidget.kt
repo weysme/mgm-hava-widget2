@@ -15,6 +15,10 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RectF
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.net.Uri
 import android.os.Build
 import android.util.TypedValue
@@ -61,6 +65,7 @@ class MgmMiniKareWidget : BaseMgmWidget()
 class MgmNeonWidget : BaseMgmWidget()
 class MgmPastelWidget : BaseMgmWidget()
 class MgmZumrutWidget : BaseMgmWidget()
+class MgmCamSaatAyWidget : BaseMgmWidget()
 
 data class DayForecast(val dayShort: String, val icon: String, val minTemp: Int, val maxTemp: Int)
 data class HourSlot(val timeText: String, val icon: String, val tempText: String, val tempVal: Double)
@@ -437,7 +442,96 @@ class MgmUpdateWorker(private val context: Context, params: WorkerParameters) : 
         }
         manager.updateAppWidget(ComponentName(context, MgmZumrutWidget::class.java), zumViews)
 
+
+        // 11) CAM SAAT + AY GÖRÜNÜMÜ + 5 GÜNLÜK (YENİ TASARIM)
+        val moonFullStr = "Ay Görünümü: ${moon.phaseName} (%${moon.illuminationPercent} Aydınlanma) • Sonraki Dolunay: ${moon.nextFullMoonDate}"
+        val moonSpan = SpannableString(moonFullStr).apply {
+            val phaseStart = moonFullStr.indexOf(moon.phaseName)
+            if (phaseStart >= 0) {
+                setSpan(ForegroundColorSpan(Color.parseColor("#93C5FD")), phaseStart, phaseStart + moon.phaseName.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            val dateStart = moonFullStr.lastIndexOf(moon.nextFullMoonDate)
+            if (dateStart >= 0) {
+                setSpan(ForegroundColorSpan(Color.parseColor("#93C5FD")), dateStart, dateStart + moon.nextFullMoonDate.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+        val csaViews = RemoteViews(context.packageName, R.layout.widget_mgm_camsaatay).apply {
+            setImageViewResource(R.id.csa_bg_img, R.drawable.widget_bg_glass_exact)
+            setInt(R.id.csa_bg_img, "setImageAlpha", alpha255)
+            setTextViewText(R.id.csa_date, fullDateStr)
+            setTextViewText(R.id.csa_city, ilceDisplay)
+            setTextViewText(R.id.csa_btn_refresh, "$nowTime ↻")
+            setTextViewText(R.id.csa_icon_main, mainIcon)
+            setTextViewText(R.id.csa_temp_main, tempCommaStr)
+            setTextViewTextSize(R.id.csa_temp_main, TypedValue.COMPLEX_UNIT_SP, 34f * fScale)
+            setTextViewText(R.id.csa_summary_line, "$descText, Rüzgar: $ruzgarWithDir  Nem: $nemStr")
+            setImageViewBitmap(R.id.csa_moon_img, drawMoonPhaseBitmap(moon.ageDays))
+            setTextViewText(R.id.csa_moon_text, moonSpan)
+
+            val dIds = intArrayOf(R.id.csa_day_0, R.id.csa_day_1, R.id.csa_day_2, R.id.csa_day_3, R.id.csa_day_4)
+            val iIds = intArrayOf(R.id.csa_icon_0, R.id.csa_icon_1, R.id.csa_icon_2, R.id.csa_icon_3, R.id.csa_icon_4)
+            val tIds = intArrayOf(R.id.csa_temp_0, R.id.csa_temp_1, R.id.csa_temp_2, R.id.csa_temp_3, R.id.csa_temp_4)
+            for (i in 0 until 5) {
+                val f = dailyList[i]
+                setTextViewText(dIds[i], f.dayShort)
+                setTextViewText(iIds[i], f.icon)
+                setTextViewText(tIds[i], if (f.minTemp != -99 && f.maxTemp != -99) "${f.minTemp}° ${f.maxTemp}°" else "--° --°")
+            }
+            setOnClickPendingIntent(R.id.csa_open_app, openPending)
+            setOnClickPendingIntent(R.id.csa_weather_click, openPending)
+            setOnClickPendingIntent(R.id.csa_btn_refresh, act(MgmCamSaatAyWidget::class.java, "ACTION_REFRESH_MGM", 21))
+            setOnClickPendingIntent(R.id.csa_btn_prev, act(MgmCamSaatAyWidget::class.java, "ACTION_PREV_CITY", 211))
+            setOnClickPendingIntent(R.id.csa_btn_next, act(MgmCamSaatAyWidget::class.java, "ACTION_NEXT_CITY", 212))
+        }
+        manager.updateAppWidget(ComponentName(context, MgmCamSaatAyWidget::class.java), csaViews)
+
         return Result.success()
+    }
+
+
+    private fun drawMoonPhaseBitmap(ageDays: Double): Bitmap {
+        val size = 96
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val cx = size / 2f
+        val cy = size / 2f
+        val r = size * 0.44f
+
+        val darkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#2A3441"); style = Paint.Style.FILL }
+        val lightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#E2E8F0"); style = Paint.Style.FILL }
+        val craterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#3394A3B8"); style = Paint.Style.FILL }
+        val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#66FFFFFF"); style = Paint.Style.STROKE; strokeWidth = 2f }
+
+        // Base dark moon sphere
+        canvas.drawCircle(cx, cy, r, darkPaint)
+
+        // Phase illumination geometry (0..1)
+        val synodic = 29.53058867
+        val phase = ((ageDays % synodic) + synodic) % synodic / synodic
+        val oval = RectF(cx - r, cy - r, cx + r, cy + r)
+
+        if (phase < 0.5) {
+            // Waxing: right half illuminated
+            canvas.drawArc(oval, -90f, 180f, true, lightPaint)
+            val k = kotlin.math.cos(phase * 2.0 * Math.PI).toFloat()
+            val rx = kotlin.math.abs(k) * r
+            val termRect = RectF(cx - rx, cy - r, cx + rx, cy + r)
+            canvas.drawOval(termRect, if (k > 0) darkPaint else lightPaint)
+        } else {
+            // Waning: left half illuminated
+            canvas.drawArc(oval, 90f, 180f, true, lightPaint)
+            val k = kotlin.math.cos(phase * 2.0 * Math.PI).toFloat()
+            val rx = kotlin.math.abs(k) * r
+            val termRect = RectF(cx - rx, cy - r, cx + rx, cy + r)
+            canvas.drawOval(termRect, if (k > 0) darkPaint else lightPaint)
+        }
+
+        // Subtle craters & soft rim
+        canvas.drawCircle(cx + r * 0.28f, cy - r * 0.22f, r * 0.14f, craterPaint)
+        canvas.drawCircle(cx - r * 0.20f, cy + r * 0.25f, r * 0.18f, craterPaint)
+        canvas.drawCircle(cx + r * 0.15f, cy + r * 0.35f, r * 0.10f, craterPaint)
+        canvas.drawCircle(cx, cy, r, rimPaint)
+        return bmp
     }
 
     private fun drawHourlyChartBitmap(temps: List<Double>): Bitmap {
