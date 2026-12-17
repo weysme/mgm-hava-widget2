@@ -2,14 +2,14 @@
     android:layout_width="match_parent" android:layout_height="match_parent">
     <ImageView android:id="@+id/ince_bg_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/widget_bg_modern" />
     <LinearLayout android:id="@+id/ince_body" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="10dp">
-        <TextView android:id="@+id/ince_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⛅" android:textSize="26sp" />
-        <TextView android:id="@+id/ince_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="--°" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:id="@+id/ince_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⛅" android:textSize="22sp" />
+        <TextView android:id="@+id/ince_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="--°" android:textColor="#FFFFFF" android:textSize="19sp" android:textStyle="bold" />
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:id="@+id/ince_city_line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Afyon • Açık" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:id="@+id/ince_sub_line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Hiss. --° • 💧 --%" android:textColor="#CBD5E1" android:textSize="10sp" />
+            <TextView android:id="@+id/ince_city_line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Afyon • Açık" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:id="@+id/ince_sub_line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Hiss. --° • 💧 --%" android:textColor="#CBD5E1" android:textSize="9sp" />
         </LinearLayout>
-        <TextView android:id="@+id/ince_btn_prev" android:layout_width="22dp" android:layout_height="26dp" android:gravity="center" android:text="‹" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
-        <TextView android:id="@+id/ince_btn_next" android:layout_width="22dp" android:layout_height="26dp" android:gravity="center" android:text="›" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
-        <TextView android:id="@+id/ince_btn_refresh" android:layout_width="26dp" android:layout_height="26dp" android:layout_marginStart="2dp" android:background="@drawable/btn_circle_refresh" android:gravity="center" android:text="↻" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+        <TextView android:id="@+id/ince_btn_prev" android:layout_width="22dp" android:layout_height="26dp" android:gravity="center" android:text="‹" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+        <TextView android:id="@+id/ince_btn_next" android:layout_width="22dp" android:layout_height="26dp" android:gravity="center" android:text="›" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+        <TextView android:id="@+id/ince_btn_refresh" android:layout_width="26dp" android:layout_height="26dp" android:layout_marginStart="2dp" android:background="@drawable/btn_circle_refresh" android:gravity="center" android:text="↻" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
     </LinearLayout>
 </FrameLayout>

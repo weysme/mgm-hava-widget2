@@ -24,7 +24,8 @@ object MgmStorage {
     private const val KEY_CUSTOM_ALARM = "custom_weather_alarm_enabled"
     private const val KEY_MORNING_SUMMARY = "morning_summary_enabled"
     private const val KEY_REFRESH_MINUTES = "refresh_interval_minutes"
-    private const val KEY_FONT_SCALE = "widget_font_scale"
+    private const val KEY_FONT_SCALE = "widget_font_scale_v2"
+    private const val KEY_ICON_SCALE = "widget_icon_scale"
     private const val KEY_LAST_WARN = "last_warn_signature"
     private const val KEY_LAST_ALARM = "last_custom_alarm_sig"
     private const val KEY_DAILY_TEMPS = "daily_temp_history"
@@ -101,9 +102,22 @@ object MgmStorage {
     fun setMorningSummaryEnabled(context: Context, enabled: Boolean) = prefs(context).edit().putBoolean(KEY_MORNING_SUMMARY, enabled).apply()
     fun getRefreshMinutes(context: Context): Int = prefs(context).getInt(KEY_REFRESH_MINUTES, 5)
     fun setRefreshMinutes(context: Context, minutes: Int) = prefs(context).edit().putInt(KEY_REFRESH_MINUTES, minutes.coerceIn(5, 60)).apply()
-    fun getFontScaleMode(context: Context): Int = prefs(context).getInt(KEY_FONT_SCALE, 1)
-    fun setFontScaleMode(context: Context, mode: Int) = prefs(context).edit().putInt(KEY_FONT_SCALE, mode.coerceIn(0, 2)).apply()
-    fun getFontMultiplier(context: Context): Float = when (getFontScaleMode(context)) { 0 -> 0.88f; 2 -> 1.14f; else -> 1.0f }
+    fun getFontScaleMode(context: Context): Int = prefs(context).getInt(KEY_FONT_SCALE, 2)
+    fun setFontScaleMode(context: Context, mode: Int) = prefs(context).edit().putInt(KEY_FONT_SCALE, mode.coerceIn(0, 4)).apply()
+    fun getFontMultiplier(context: Context): Float = when (getFontScaleMode(context)) {
+        0 -> 0.76f
+        1 -> 0.88f
+        3 -> 1.12f
+        4 -> 1.24f
+        else -> 1.0f
+    }
+    fun getIconScaleMode(context: Context): Int = prefs(context).getInt(KEY_ICON_SCALE, 1)
+    fun setIconScaleMode(context: Context, mode: Int) = prefs(context).edit().putInt(KEY_ICON_SCALE, mode.coerceIn(0, 2)).apply()
+    fun getIconMultiplier(context: Context): Float = when (getIconScaleMode(context)) {
+        0 -> 0.82f
+        2 -> 1.16f
+        else -> 1.0f
+    }
     fun getLastWarnSignature(context: Context): String = prefs(context).getString(KEY_LAST_WARN, "") ?: ""
     fun setLastWarnSignature(context: Context, sig: String) = prefs(context).edit().putString(KEY_LAST_WARN, sig).apply()
     fun getLastAlarmSignature(context: Context): String = prefs(context).getString(KEY_LAST_ALARM, "") ?: ""

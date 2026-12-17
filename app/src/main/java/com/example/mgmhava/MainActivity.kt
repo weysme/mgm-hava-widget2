@@ -182,7 +182,8 @@ class MainActivity : AppCompatActivity() {
         val opacityValues = intArrayOf(100, 75, 40, 0)
         val refreshLabels = arrayOf("5 dakika", "15 dakika", "30 dakika", "1 saat")
         val refreshValues = intArrayOf(5, 15, 30, 60)
-        val fontLabels = arrayOf("Küçük", "Normal", "Büyük")
+        val fontLabels = arrayOf("Çok Küçük (%76)", "Küçük (%88)", "Normal (%100)", "Büyük (%112)", "Çok Büyük (%124)")
+        val iconLabels = arrayOf("Küçük", "Normal", "Büyük")
 
         val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(48, 24, 48, 12) }
         val spinnerOp = Spinner(this).apply {
@@ -197,6 +198,10 @@ class MainActivity : AppCompatActivity() {
             adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, fontLabels)
             setSelection(MgmStorage.getFontScaleMode(this@MainActivity))
         }
+        val spinnerIcon = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, iconLabels)
+            setSelection(MgmStorage.getIconScaleMode(this@MainActivity))
+        }
         val chkDynamic = CheckBox(this).apply { text = "Dinamik Hava & Gece/Gündüz Arka Planı"; isChecked = MgmStorage.isDynamicBgEnabled(this@MainActivity) }
         val chkStatus = CheckBox(this).apply { text = "Durum Çubuğunda Sabit Derece + Özet"; isChecked = MgmStorage.isStatusBarTempEnabled(this@MainActivity) }
         val chkWarn = CheckBox(this).apply { text = "MGM Sarı/Turuncu/Kırmızı Uyarı Bildirimi"; isChecked = MgmStorage.isWarnNotifEnabled(this@MainActivity) }
@@ -206,20 +211,22 @@ class MainActivity : AppCompatActivity() {
         layout.addView(TextView(this).apply { text = "Widget Arka Plan Opaklığı:" }); layout.addView(spinnerOp)
         layout.addView(TextView(this).apply { text = "Otomatik Yenileme Aralığı:"; setPadding(0, 12, 0, 0) }); layout.addView(spinnerRef)
         layout.addView(TextView(this).apply { text = "Widget Yazı Boyutu:"; setPadding(0, 12, 0, 0) }); layout.addView(spinnerFont)
+        layout.addView(TextView(this).apply { text = "Widget İkon Boyutu:"; setPadding(0, 12, 0, 0) }); layout.addView(spinnerIcon)
         layout.addView(chkDynamic); layout.addView(chkStatus); layout.addView(chkWarn); layout.addView(chkAlarm); layout.addView(chkMorning)
 
-        AlertDialog.Builder(this).setTitle("MGM Hava v1.6 Ayarları").setView(ScrollView(this).apply { addView(layout) })
+        AlertDialog.Builder(this).setTitle("MGM Hava v1.9 Ayarları").setView(ScrollView(this).apply { addView(layout) })
             .setPositiveButton("Kaydet") { _, _ ->
                 MgmStorage.setOpacityPercent(this, opacityValues[spinnerOp.selectedItemPosition])
                 MgmStorage.setRefreshMinutes(this, refreshValues[spinnerRef.selectedItemPosition])
                 MgmStorage.setFontScaleMode(this, spinnerFont.selectedItemPosition)
+                MgmStorage.setIconScaleMode(this, spinnerIcon.selectedItemPosition)
                 MgmStorage.setDynamicBgEnabled(this, chkDynamic.isChecked)
                 MgmStorage.setStatusBarTempEnabled(this, chkStatus.isChecked)
                 MgmStorage.setWarnNotifEnabled(this, chkWarn.isChecked)
                 MgmStorage.setCustomAlarmEnabled(this, chkAlarm.isChecked)
                 MgmStorage.setMorningSummaryEnabled(this, chkMorning.isChecked)
                 loadLocationPage(MgmStorage.getCurrentLocation(this)); MgmScheduler.triggerImmediateUpdate(this)
-                Toast.makeText(this, "Ayarlar kaydedildi, 10 widget güncelleniyor...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Ayarlar kaydedildi, 11 widget güncelleniyor...", Toast.LENGTH_SHORT).show()
             }.setNegativeButton("İptal", null).show()
     }
 }

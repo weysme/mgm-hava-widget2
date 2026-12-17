@@ -37,7 +37,7 @@
                     android:layout_height="wrap_content"
                     android:text="⚙"
                     android:textColor="#CBD5E1"
-                    android:textSize="16sp" />
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/csa_date"
@@ -46,7 +46,7 @@
                     android:layout_marginTop="2dp"
                     android:text="17 Aralık Perşembe"
                     android:textColor="#F1F5F9"
-                    android:textSize="13sp" />
+                    android:textSize="12sp" />
 
                 <TextClock
                     android:id="@+id/csa_clock"
@@ -56,7 +56,7 @@
                     android:format24Hour="HH:mm"
                     android:includeFontPadding="false"
                     android:textColor="#FFFFFF"
-                    android:textSize="38sp"
+                    android:textSize="32sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -80,7 +80,7 @@
                         android:gravity="center"
                         android:text="‹"
                         android:textColor="#CBD5E1"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -92,7 +92,7 @@
                         android:maxLines="1"
                         android:text="Merkez, Afyonkarahisar"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -102,7 +102,7 @@
                         android:gravity="center"
                         android:text="›"
                         android:textColor="#CBD5E1"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -113,7 +113,7 @@
                     android:layout_marginTop="1dp"
                     android:text="12:49 ↻"
                     android:textColor="#E2E8F0"
-                    android:textSize="12sp" />
+                    android:textSize="10sp" />
 
                 <LinearLayout
                     android:id="@+id/csa_weather_click"
@@ -128,7 +128,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="☀️"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <TextView
                         android:id="@+id/csa_temp_main"
@@ -138,7 +138,7 @@
                         android:includeFontPadding="false"
                         android:text="0,3°"
                         android:textColor="#FFFFFF"
-                        android:textSize="34sp"
+                        android:textSize="29sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -155,7 +155,7 @@
             android:maxLines="1"
             android:text="Açık, Rüzgar: GD, 8 km/sa  Nem: %72"
             android:textColor="#FFFFFF"
-            android:textSize="12sp"
+            android:textSize="10sp"
             android:textStyle="bold" />
 
         <!-- Ay Görünümü Cam Şeridi (Gerçekçi Ay Çizimi + Renkli Metin) -->
@@ -188,7 +188,7 @@
                 android:maxLines="1"
                 android:text="Ay Görünümü: İlk Dördün (%54 Aydınlanma) • Sonraki Dolunay: 24 Aralık"
                 android:textColor="#E2E8F0"
-                android:textSize="10sp" />
+                android:textSize="9sp" />
         </LinearLayout>
 
         <!-- İnce Ayırıcı Çizgi -->
@@ -218,7 +218,7 @@
                     android:layout_height="wrap_content"
                     android:text="---"
                     android:textColor="#F8FAFC"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -227,7 +227,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="⛅"
-                    android:textSize="18sp" />
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/csa_temp_0"
@@ -236,7 +236,7 @@
                     android:layout_marginTop="2dp"
                     android:text="--° --°"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
             <LinearLayout
@@ -252,7 +252,7 @@
                     android:layout_height="wrap_content"
                     android:text="---"
                     android:textColor="#F8FAFC"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -261,7 +261,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="⛅"
-                    android:textSize="18sp" />
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/csa_temp_1"
@@ -270,7 +270,7 @@
                     android:layout_marginTop="2dp"
                     android:text="--° --°"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
             <LinearLayout
@@ -286,7 +286,7 @@
                     android:layout_height="wrap_content"
                     android:text="---"
                     android:textColor="#F8FAFC"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -295,7 +295,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="⛅"
-                    android:textSize="18sp" />
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/csa_temp_2"
@@ -304,7 +304,7 @@
                     android:layout_marginTop="2dp"
                     android:text="--° --°"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
             <LinearLayout
@@ -320,7 +320,7 @@
                     android:layout_height="wrap_content"
                     android:text="---"
                     android:textColor="#F8FAFC"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -329,7 +329,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="⛅"
-                    android:textSize="18sp" />
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/csa_temp_3"
@@ -338,7 +338,7 @@
                     android:layout_marginTop="2dp"
                     android:text="--° --°"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
             <LinearLayout
@@ -354,7 +354,7 @@
                     android:layout_height="wrap_content"
                     android:text="---"
                     android:textColor="#F8FAFC"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -363,7 +363,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="⛅"
-                    android:textSize="18sp" />
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/csa_temp_4"
@@ -372,7 +372,7 @@
                     android:layout_marginTop="2dp"
                     android:text="--° --°"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
