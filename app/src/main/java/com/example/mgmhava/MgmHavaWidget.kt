@@ -303,8 +303,7 @@ class MgmUpdateWorker(private val context: Context, params: WorkerParameters) : 
             setTextViewText(R.id.txt_icon_main, mainIcon); setTextViewText(R.id.txt_temp, tempDotStr)
             setTextViewTextSize(R.id.txt_temp, TypedValue.COMPLEX_UNIT_SP, 30f * fScale)
             setTextViewText(R.id.txt_desc, descText)
-            setTextViewText(R.id.m_sun_compact, "🌅 ${sunTimes.sunriseText}
-🌇 ${sunTimes.sunsetText}")
+            setTextViewText(R.id.m_sun_compact, "🌅 ${sunTimes.sunriseText}\n🌇 ${sunTimes.sunsetText}")
             setTextViewText(R.id.m_feels_tip, "Hiss. $feelsStr • $tipCombined")
             setTextViewText(R.id.txt_humidity, "💧 $nemStr"); setTextViewText(R.id.txt_wind, "💨 $ruzgarWithDir"); setTextViewText(R.id.txt_pressure, "🧭 $basincStr")
             setTextViewText(R.id.txt_d1_name, "Bugün"); setTextViewText(R.id.txt_d1_icon, dailyList[0].icon); setTextViewText(R.id.txt_d1_temp, formatRange(dailyList[0].maxTemp, dailyList[0].minTemp))
@@ -413,9 +412,7 @@ class MgmUpdateWorker(private val context: Context, params: WorkerParameters) : 
             val pIds = intArrayOf(R.id.pas_f1, R.id.pas_f2, R.id.pas_f3, R.id.pas_f4)
             for (i in 0 until 4) {
                 val h = hourlyList[i]
-                setTextViewText(pIds[i], "${h.timeText}
-${h.icon}
-${h.tempText}")
+                setTextViewText(pIds[i], "${h.timeText}\n${h.icon}\n${h.tempText}")
             }
             setOnClickPendingIntent(R.id.pas_body, openPending)
             setOnClickPendingIntent(R.id.pas_btn_refresh, act(MgmPastelWidget::class.java, "ACTION_REFRESH_MGM", 19))
@@ -473,15 +470,11 @@ ${h.tempText}")
         }
         val tStr = if (!temp.isNaN()) "${temp.roundToInt()}°" else "--°"
         val hourlySummary = hourly.take(4).joinToString("  ") { "${it.timeText}:${it.tempText}" }
-        val dailySummary = daily.joinToString("
-") { "${it.dayShort}: ${it.icon} ${if (it.minTemp != -99 && it.maxTemp != -99) "${it.minTemp}° / ${it.maxTemp}°" else "--°"}" }
+        val dailySummary = daily.joinToString("\n") { "${it.dayShort}: ${it.icon} ${if (it.minTemp != -99 && it.maxTemp != -99) "${it.minTemp}° / ${it.maxTemp}°" else "--°"}" }
         val pending = PendingIntent.getActivity(context, 501, Intent(context, MainActivity::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val notif = NotificationCompat.Builder(context, chId).setSmallIcon(R.drawable.ic_launcher_mgm)
             .setContentTitle("$icon $tStr • $city ($desc)").setContentText("Hiss. $feelsStr • $hourlySummary")
-            .setStyle(NotificationCompat.BigTextStyle().bigText("Saatlik: $hourlySummary
-
-5 Günlük:
-$dailySummary"))
+            .setStyle(NotificationCompat.BigTextStyle().bigText("Saatlik: $hourlySummary\n\n5 Günlük:\n$dailySummary"))
             .setOngoing(true).setSilent(true).setContentIntent(pending).build()
         nm.notify(2001, notif)
     }
