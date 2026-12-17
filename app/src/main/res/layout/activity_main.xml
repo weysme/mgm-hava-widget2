@@ -1,0 +1,43 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#161618" android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:background="#161618" android:gravity="center_vertical"
+        android:orientation="horizontal" android:paddingLeft="10dp" android:paddingRight="10dp">
+
+        <TextView
+            android:id="@+id/txt_title"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:ellipsize="end" android:maxLines="1"
+            android:text="MGM Hava" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_gps"
+            android:layout_width="wrap_content" android:layout_height="32dp"
+            android:layout_marginEnd="5dp" android:background="@drawable/btn_dark_bg"
+            android:minWidth="42dp" android:paddingLeft="8dp" android:paddingRight="8dp"
+            android:text="📍" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btn_cities"
+            android:layout_width="wrap_content" android:layout_height="32dp"
+            android:layout_marginEnd="5dp" android:background="@drawable/btn_dark_bg"
+            android:minWidth="60dp" android:paddingLeft="8dp" android:paddingRight="8dp"
+            android:text="İl/İlçe" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btn_settings"
+            android:layout_width="wrap_content" android:layout_height="32dp"
+            android:background="@drawable/btn_dark_bg"
+            android:minWidth="56dp" android:paddingLeft="8dp" android:paddingRight="8dp"
+            android:text="Ayarlar" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="11sp" />
+    </LinearLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <WebView android:id="@+id/web_view" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

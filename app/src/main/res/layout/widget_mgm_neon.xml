@@ -1,0 +1,21 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/neon_bg_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/widget_bg_neon" />
+    <LinearLayout android:id="@+id/neon_body" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/neon_btn_prev" android:layout_width="22dp" android:layout_height="22dp" android:gravity="center" android:text="‹" android:textColor="#22D3EE" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/neon_city" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:text="⚡ AFYONKARAHİSAR" android:textColor="#22D3EE" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:id="@+id/neon_btn_next" android:layout_width="22dp" android:layout_height="22dp" android:gravity="center" android:text="›" android:textColor="#22D3EE" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/neon_btn_refresh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="--:-- ↻" android:textColor="#F472B6" android:textSize="11sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/neon_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⛅" android:textSize="34sp" />
+            <TextView android:id="@+id/neon_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="--°" android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/neon_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Parçalı Bulutlu" android:textColor="#F472B6" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/neon_metrics" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="💧 --%  💨 -- km/sa" android:textColor="#A5F3FC" android:textSize="11sp" />
+                <TextView android:id="@+id/neon_moon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="🌙 Ay: --" android:textColor="#C084FC" android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

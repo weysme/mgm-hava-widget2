@@ -1,0 +1,29 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/moon_bg_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/widget_bg_night" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/moon_btn_prev" android:layout_width="22dp" android:layout_height="22dp" android:gravity="center" android:text="‹" android:textColor="#E0E7FF" android:textSize="16sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/moon_city" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="🌙 AFYON" android:textColor="#E0E7FF" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:id="@+id/moon_updated" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Güncelleme: --:--" android:textColor="#94A3B8" android:textSize="10sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/moon_btn_next" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginEnd="6dp" android:gravity="center" android:text="›" android:textColor="#E0E7FF" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/moon_temp_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="--°" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/moon_btn_refresh" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/btn_circle_refresh" android:gravity="center" android:text="↻" android:textColor="#F1F5F9" android:textSize="15sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/moon_body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="6dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/moon_emoji" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌕" android:textSize="42sp" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/moon_phase_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dolunay" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/moon_illum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aydınlanma: %--" android:textColor="#C7D2FE" android:textSize="11sp" />
+                <TextView android:id="@+id/moon_next_full" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sonraki Dolunay: -- gün" android:textColor="#94A3B8" android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:id="@+id/moon_sun_times" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:text="🌅 --:--  🌇 --:--" android:textColor="#FDE68A" android:textSize="11sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:background="@drawable/widget_card_bg" android:gravity="center_vertical" android:orientation="horizontal" android:padding="6dp">
+            <TextView android:id="@+id/moon_weather_desc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:text="⛅ Parçalı Bulutlu" android:textColor="#E2E8F0" android:textSize="11sp" />
+            <TextView android:id="@+id/moon_humidity_wind" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧 --%  💨 -- km/sa" android:textColor="#CBD5E1" android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

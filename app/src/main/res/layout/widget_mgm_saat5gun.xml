@@ -1,0 +1,272 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/s5_bg_img"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:src="@drawable/widget_bg_translucent" />
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:paddingLeft="14dp" android:paddingTop="8dp"
+        android:paddingRight="14dp" android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/s5_warning"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp" android:background="@drawable/warn_bg_yellow"
+            android:ellipsize="end" android:gravity="center" android:maxLines="1"
+            android:paddingLeft="8dp" android:paddingTop="2dp" android:paddingRight="8dp" android:paddingBottom="2dp"
+            android:text="" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="top" android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/s5_open_app"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1.05" android:orientation="vertical">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="⚙" android:textColor="#CBD5E1" android:textSize="13sp" />
+                <TextView android:id="@+id/s5_date" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="17 Aralık Perşembe" android:textColor="#F1F5F9" android:textSize="12sp" />
+                <TextClock android:id="@+id/s5_clock" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:includeFontPadding="false"
+                    android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1.15" android:gravity="end" android:orientation="vertical">
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/s5_btn_prev" android:layout_width="20dp" android:layout_height="20dp"
+                        android:gravity="center" android:text="‹" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/s5_city" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:ellipsize="end" android:gravity="end" android:maxLines="1"
+                        android:text="Merkez, Afyon" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/s5_btn_next" android:layout_width="20dp" android:layout_height="20dp"
+                        android:gravity="center" android:text="›" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/s5_btn_refresh" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="--:-- ↻" android:textColor="#CBD5E1" android:textSize="10sp" />
+
+                <LinearLayout android:id="@+id/s5_weather_click" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/s5_icon_main" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="☀️" android:textSize="24sp" />
+                    <TextView android:id="@+id/s5_temp_main" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp" android:includeFontPadding="false"
+                        android:text="--,-°" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/s5_summary_line"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:ellipsize="end" android:gravity="center" android:maxLines="1"
+            android:text="Açık • Rüzgar: -- • Nem: --%" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+
+        <!-- AY GÖRÜNÜMÜ ŞERİDİ -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:layout_marginBottom="4dp"
+            android:background="@drawable/widget_moon_pill_bg"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:paddingLeft="10dp" android:paddingTop="3dp" android:paddingRight="10dp" android:paddingBottom="3dp">
+
+            <TextView
+                android:id="@+id/s5_moon_emoji"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="🌓" android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/s5_moon_text"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="6dp" android:layout_weight="1"
+                android:ellipsize="end" android:maxLines="1"
+                android:text="Ay: İlk Dördün (%54) • Dolunay: 7 gün"
+                android:textColor="#E0F2FE" android:textSize="10sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/f5_day_0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="---"
+                    android:textColor="#F1F5F9"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/f5_icon_0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="⛅"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/f5_temp_0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="--° --°"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/f5_day_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="---"
+                    android:textColor="#F1F5F9"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/f5_icon_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="⛅"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/f5_temp_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="--° --°"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/f5_day_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="---"
+                    android:textColor="#F1F5F9"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/f5_icon_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="⛅"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/f5_temp_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="--° --°"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/f5_day_3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="---"
+                    android:textColor="#F1F5F9"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/f5_icon_3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="⛅"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/f5_temp_3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="--° --°"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/f5_day_4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="---"
+                    android:textColor="#F1F5F9"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/f5_icon_4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="⛅"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/f5_temp_4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="--° --°"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

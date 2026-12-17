@@ -1,0 +1,144 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_mgm"
+        android:roundIcon="@drawable/ic_launcher_mgm"
+        android:label="MGM Hava"
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name=".MgmAlarmReceiver" android:exported="false">
+            <intent-filter><action android:name="ACTION_MGM_PERIODIC_TICK" /></intent-filter>
+        </receiver>
+        <receiver android:name=".MgmMorningReceiver" android:exported="false">
+            <intent-filter><action android:name="ACTION_MGM_MORNING_SUMMARY" /></intent-filter>
+        </receiver>
+        <receiver android:name=".MgmBootReceiver" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+
+        <!-- 1. Saat + 5 Günlük + Ay Görünümü (4x3) -->
+        <receiver android:name=".MgmSaat5GunWidget" android:exported="true" android:label="1. Saat + 5 Gün + Ay (4x3)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_saat5gun_info" />
+        </receiver>
+
+        <!-- 2. Saatlik + Grafik (4x3 Mavi) -->
+        <receiver android:name=".MgmSaatlikWidget" android:exported="true" android:label="2. Saatlik + Grafik (4x3)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_saatlik_info" />
+        </receiver>
+
+        <!-- 3. Modern Kartlar (4x3 Lacivert) -->
+        <receiver android:name=".MgmHavaWidget" android:exported="true" android:label="3. Modern Kartlar (4x3)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_hava_widget_modern_info" />
+        </receiver>
+
+        <!-- 4. Ay & Güneş Gece (4x3 Mor-Gece) -->
+        <receiver android:name=".MgmAyEvresiWidget" android:exported="true" android:label="4. Ay &amp; Güneş Gece (4x3)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_ayevresi_info" />
+        </receiver>
+
+        <!-- 5. Aylık Takvim + Hava (4x4) -->
+        <receiver android:name=".MgmTakvimWidget" android:exported="true" android:label="5. Aylık Takvim (4x4)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_takvim_info" />
+        </receiver>
+
+        <!-- 6. İnce Tek Satır (4x1) -->
+        <receiver android:name=".MgmInceWidget" android:exported="true" android:label="6. İnce Şerit (4x1)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_ince_info" />
+        </receiver>
+
+        <!-- 7. Mini Kare Turuncu (2x2) -->
+        <receiver android:name=".MgmMiniKareWidget" android:exported="true" android:label="7. Mini Kare Turuncu (2x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_minikare_info" />
+        </receiver>
+
+        <!-- 8. Neon Siber AMOLED (4x2) -->
+        <receiver android:name=".MgmNeonWidget" android:exported="true" android:label="8. Neon Siber (4x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_neon_info" />
+        </receiver>
+
+        <!-- 9. Pastel Açık Tema (4x2) -->
+        <receiver android:name=".MgmPastelWidget" android:exported="true" android:label="9. Pastel Açık Tema (4x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_pastel_info" />
+        </receiver>
+
+        <!-- 10. Zümrüt Doğa & Detay (4x2) -->
+        <receiver android:name=".MgmZumrutWidget" android:exported="true" android:label="10. Zümrüt Doğa (4x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ACTION_REFRESH_MGM" />
+                <action android:name="ACTION_PREV_CITY" />
+                <action android:name="ACTION_NEXT_CITY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mgm_widget_zumrut_info" />
+        </receiver>
+    </application>
+</manifest>
